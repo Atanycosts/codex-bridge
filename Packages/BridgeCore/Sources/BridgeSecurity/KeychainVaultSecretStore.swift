@@ -19,11 +19,22 @@
       legacy = KeychainSecretStore(allowsUserInteraction: true)
       legacyCleanup = KeychainSecretStore(allowsUserInteraction: false)
       vault = KeychainSecretStore(
-        service: "\(KeychainSecretStore.defaultService).vault",
+        service: Self.vaultServiceName,
         allowsUserInteraction: true,
         maximumStoredBytes: Self.maximumVaultBytes
       )
       lock = KeychainVaultLock()
+    }
+
+    private static var vaultServiceName: String {
+      let value =
+        ProcessInfo.processInfo.environment["CODEX_BRIDGE_VAULT_SERVICE"]
+        ?? "\(KeychainSecretStore.defaultService).vault"
+      precondition(
+        !value.isEmpty && value.utf8.count <= 255,
+        "CODEX_BRIDGE_VAULT_SERVICE must be a non-empty Keychain service name"
+      )
+      return value
     }
 
     init(

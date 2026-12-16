@@ -57,6 +57,9 @@ public struct MCPServiceServerFactory: Sendable {
           guard access.allowsTool(tool.name),
             let contract = MCPServiceToolCatalog.contract(named: tool.name)
           else { return false }
+          if contract.name == .weChatRefreshChat, dispatcher.clientID != .chatGPT {
+            return false
+          }
           return delegation || contract.route != .task
         })
     }

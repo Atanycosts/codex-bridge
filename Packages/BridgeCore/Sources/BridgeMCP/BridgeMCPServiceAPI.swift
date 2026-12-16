@@ -47,6 +47,11 @@ public protocol BridgeMCPServiceAPI: Sendable {
 
   func serviceStatus(deadline: ContinuousClock.Instant) async throws -> BridgeStatusSnapshot
 
+  func serviceWeChatRefreshChat(
+    contact: String,
+    deadline: ContinuousClock.Instant
+  ) async throws -> MCPWeChatRefreshReceipt
+
   func serviceProjects(
     cursor: String?,
     limit: Int,

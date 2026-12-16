@@ -8,6 +8,9 @@ package enum MCPHTTPResponseDeadline {
     if call.params?.name == MCPServiceToolName.importChatFile.rawValue {
       return max(defaultDuration, .seconds(70))
     }
+    if call.params?.name == MCPServiceToolName.weChatRefreshChat.rawValue {
+      return max(defaultDuration, .seconds(70))
+    }
     if call.params?.name == MCPServiceToolName.submitTask.rawValue,
       let arguments = call.params?.arguments
     {

@@ -51,6 +51,7 @@ public enum MCPServiceToolName: String, CaseIterable, Sendable {
   case directWriteStdin = "direct_write_stdin"
   case directInterruptCommand = "direct_interrupt_command"
   case directGitCommit = "direct_git_commit"
+  case weChatRefreshChat = "wechat_refresh_chat"
 }
 
 enum MCPServiceToolRoute: Equatable, Sendable {
@@ -60,6 +61,7 @@ enum MCPServiceToolRoute: Equatable, Sendable {
   case nativeSessionDirectory
   case fileTransfer
   case projectPlan
+  case weChatRefresh
 }
 
 struct MCPServiceToolContract: Sendable {
@@ -74,7 +76,7 @@ struct MCPServiceToolContract: Sendable {
 }
 
 public struct MCPServiceToolCatalog: Sendable {
-  public static let contractVersion = "1.7.0"
+  public static let contractVersion = "1.8.0"
 
   public let definitions: [Tool]
 
@@ -168,6 +170,8 @@ public struct MCPServiceToolCatalog: Sendable {
     contract(.directWriteStdin, directWriteStdin, exposure: .full, route: .direct),
     contract(.directInterruptCommand, directInterruptCommand, exposure: .full, route: .direct),
     contract(.directGitCommit, directGitCommit, exposure: .full, route: .direct),
+    contract(
+      .weChatRefreshChat, weChatRefreshChat, exposure: .readOnly, route: .weChatRefresh),
   ]
 
   private static func contract(

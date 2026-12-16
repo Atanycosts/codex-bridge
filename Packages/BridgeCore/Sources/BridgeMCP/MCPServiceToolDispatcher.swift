@@ -92,6 +92,15 @@ public struct MCPServiceToolDispatcher: Sendable {
     guard let contract = MCPServiceToolCatalog.contract(named: parameters.name) else {
       throw MCPError.invalidParams("Unknown tool name.")
     }
+    if contract.name == .weChatRefreshChat, clientID != .chatGPT {
+      return try resultEncoder.encode(
+        MCPToolErrorOutput(
+          error: .init(
+            code: "client_permission_denied", category: .policyDenied,
+            message: "This tool is only available to the authorized ChatGPT client.",
+            retryable: false, nextAction: "use_authorized_chatgpt_client"
+          )), isError: true)
+    }
     if contract.route == .task, !(await delegationEnabled()) {
       return try resultEncoder.encode(
         MCPToolErrorOutput(
@@ -196,6 +205,8 @@ public struct MCPServiceToolDispatcher: Sendable {
       return try await callNativeSessionDirectory(contract.name, arguments: arguments)
     case .projectPlan:
       return try await callProjectPlan(contract.name, arguments: arguments)
+    case .weChatRefresh:
+      return try await callWeChatRefresh(contract.name, arguments: arguments)
     }
   }
 }
